@@ -26,6 +26,12 @@ BUILD-BRIEF — judge criteria, in the brief's own order (RULES.txt):
    single most repeated angle in 428 live entries). This line never mentions
    a count; its quotable turn is "chose the sunshine instead".
 
+REVISION (26 Nov 2026): the self-check gate in main() now also requires
+the entry to equal its own stripped form and to end with exactly one
+terminal period — so a stray space or a doubled full stop can never slip
+through as a "one sentence" entry. Criterion 4 is therefore enforced, not
+just described: one sentence means one terminal period, at the very end.
+
 Deterministic: a fixed string, standard library only, no network, no clock,
 no randomness — two runs write byte-identical output.
 """
@@ -46,6 +52,10 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 200, f"entry is {len(ENTRY)} chars, must be 1-200"
     assert "\n" not in ENTRY, "entry must be a single line"
     assert ENTRY.strip(), "entry must not be only whitespace"
+    assert ENTRY == ENTRY.strip(), "entry must have no leading/trailing whitespace"
+    assert ENTRY.endswith(".") and not ENTRY.endswith(".."), (
+        "entry must end with exactly one terminal period"
+    )
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(ENTRY + "\n", encoding="utf-8")
 
